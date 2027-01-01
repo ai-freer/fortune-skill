@@ -7,8 +7,16 @@ dev-archive/
 .env.*
 .git/
 .venv/
-node_modules/
 .remember/
 .playwright/
 .workbuddy/
 .wbapp_*.genie
+.github/
+__pycache__/
+*.pyc
+AGENTS.md
+CLAUDE.md
+INSTALL.md
+README.md
+README.en-US.md
+install.sh

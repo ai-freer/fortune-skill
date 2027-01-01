@@ -144,6 +144,10 @@ check('empty, malformed, failed, signaled, oversized and timed-out child results
 });
 check('skill has an explicit daily route and preserves full analysis framework', () => {
   const skill=readFileSync(new URL('../SKILL.md',import.meta.url),'utf8');
-  for(const text of ['今日运势','daily fortune','scripts/daily-context.mjs','查询地','不能代表全天','## 第三阶段：八字分析','## 第四阶段：紫微斗数分析']) assert.ok(skill.includes(text),text);
+  const baziGuide=readFileSync(new URL('../references/bazi-guide.md',import.meta.url),'utf8');
+  const ziweiGuide=readFileSync(new URL('../references/ziwei-guide.md',import.meta.url),'utf8');
+  for(const text of ['今日运势','daily fortune','scripts/daily-context.mjs','查询地','不能代表全天','references/bazi-guide.md','references/ziwei-guide.md']) assert.ok(skill.includes(text),text);
+  assert.ok(baziGuide.includes('## 八、分析执行框架'),'bazi-guide framework missing');
+  assert.ok(ziweiGuide.includes('## 七、分析执行框架'),'ziwei-guide framework missing');
 });
 console.log(`verified ${count} daily context checks`);

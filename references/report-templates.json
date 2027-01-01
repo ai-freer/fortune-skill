@@ -3,7 +3,7 @@
   "name": "report-templates",
   "description": "报告生成骨架。用于按用户年龄、问题类型和材料深度选择章节，不自动生成定论。",
   "referenceDetailFloor": {
-    "source": "详细度下限由 SKILL.md「报告归档工作流」和「输出质量控制」定义，不以 reports/ 下既有归档样例为准。",
+    "source": "详细度下限由 references/report-archiving.md「详细度下限（结构标准）」和 SKILL.md「输出质量控制」定义，不以 reports/ 下既有归档样例为准。",
     "mainLifeReport": {
       "minimumShape": "归档型详细主报告必须覆盖 sections 列出的全部章节，每章展开到二级或三级小节，不允许一章只有一段结论。",
       "referenceRange": "每个二级小节都要有独立的字段依据与解释，不把多个主题压进同一段；材料充分时继续向下细分小节而不是加长段落。",

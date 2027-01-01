@@ -167,10 +167,14 @@ check('normalization and explicit-year ziwei are host-timezone independent', () 
 });
 check('main skill retains original complete BaZi and Ziwei frameworks', () => {
   const skill = readFileSync(join(root, 'SKILL.md'), 'utf8');
-  const a = skill.indexOf('## 第三阶段：八字分析'), b = skill.indexOf('## 第五阶段：现实校准', a);
-  assert.ok(a >= 0 && b > a);
-  // Digest records the complete original HEAD blocks, including all twelve palaces.
-  assert.equal(digest(skill.slice(a, b)), '32632a0ddb23d85694ee6532fd8783dde469fe14f11a13444063256cd4009d76');
+  const baziGuide = readFileSync(join(root, 'references/bazi-guide.md'), 'utf8');
+  const ziweiGuide = readFileSync(join(root, 'references/ziwei-guide.md'), 'utf8');
+  const baziStart = baziGuide.indexOf('## 八、分析执行框架');
+  const ziweiStart = ziweiGuide.indexOf('## 七、分析执行框架');
+  assert.ok(baziStart >= 0 && ziweiStart >= 0);
+  // Digests lock the modular BaZi (6 steps) and Ziwei (12 palaces + triadAnalysis + mutagenInteractions) frameworks.
+  assert.equal(digest(baziGuide.slice(baziStart)), '1f0a7a48906fd08e81be9d664ea0b0ce16349fb33c409195f4f1adab2c0d4f41');
+  assert.equal(digest(ziweiGuide.slice(ziweiStart)), '9eb149918a2f5d30dd4f3e6459dad09eb3fc3ec6c3ce606149ce5eb981075956');
   for (const term of ['贵人线索分析', '合婚分析', '流年快查', '长期流年与逐月分析', '报告归档工作流', 'bazi', 'ziwei', 'relationship compatibility', '叠加读取']) assert.ok(skill.includes(term), term);
   for (const match of skill.matchAll(/`(references\/[\w.-]+)`/g)) assert.ok(existsSync(join(root, match[1])), match[1]);
 });
